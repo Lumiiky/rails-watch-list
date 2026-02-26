@@ -1,1 +1,163 @@
 // Specific CSS for your home-page
+/* ===== HERO SECTION ===== */
+.hero {
+  height: 70vh;
+  background: url("https://plus.unsplash.com/premium_photo-1664303124313-126bf7456982?q=80&w=773&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  opacity: 0.9;
+}
+
+/* ===== MAIN SECTION ===== */
+.container {
+  padding: 60px 5%;   /* au lieu de 10% */
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  color: #222;
+}
+
+.btn {
+  background: #1abc9c;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+  margin-bottom: 30px;
+}
+
+.btn:hover {
+  background: #16a085;
+}
+
+/* ===== CARDS ===== */
+.cards {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.card {
+  position: relative;
+  width: 350px;
+  height: 200px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: 0.4s;
+}
+
+.card:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+.card-title {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  background: rgba(0,0,0,0.4);
+  text-align: center;
+}
+
+.movies {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.movie-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 320px;          /* plus petite */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 180px;         /* image plus petite */
+  object-fit: cover;
+}
+
+.movie-content {
+  padding: 20px;
+}
+
+.movie-title {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.rating {
+  color: #f1c40f;
+  margin-left: 5px;
+}
+
+.movie-description {
+  font-size: 0.9rem;
+  margin: 15px 0;
+  color: #555;
+  line-height: 1.5;
+}
+
+.comment {
+  font-style: italic;
+  margin-top: 10px;
+}
+
+.delete {
+  float: right;
+  color: red;
+  font-size: 1.2rem;
+  cursor: pointer;
+}

@@ -1,0 +1,25 @@
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Save any kind of movies</h1>
+    <p>Classic</p>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<div class="container">
+  <div class="section-header">
+    <h2>My Lists</h2>
+    <%= link_to "Create a movie list", new_list_path, class: "btn" %>
+  </div>
+
+  <div class="cards">
+    <% @lists.each do |list| %>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba" alt="">
+      <%= link_to list.name, list_path(list), class: "card-title" %>
+    </div>
+    <% end %>
+  </div>
+</div>

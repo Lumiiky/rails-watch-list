@@ -19,11 +19,20 @@
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%#= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": Rails.env.production? ? "reload" : "" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
+<div class="navbar">
+  <div class="logo">🍿</div>
+  <div class="nav-links">
+    <%= link_to "Back to lists", lists_path %>
+    <%= link_to "New list", new_list_path %>
+  </div>
+</div>
+
     <%= yield %>
   </body>
 </html>

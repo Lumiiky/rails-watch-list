@@ -16,10 +16,17 @@
 
   <div class="cards">
     <% @lists.each do |list| %>
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba" alt="">
-      <%= link_to list.name, list_path(list), class: "card-title" %>
-    </div>
+      <% if list.photo.attached? %>
+        <div class="card">
+          <%= cl_image_tag list.photo.key %>
+          <%= link_to list.name, list_path(list), class: "card-title" %>
+        </div>
+      <% else %>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba" alt="">
+          <%= link_to list.name, list_path(list), class: "card-title" %>
+        </div>
+      <% end %>
     <% end %>
   </div>
 </div>

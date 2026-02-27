@@ -9,6 +9,8 @@ class ListsController < ApplicationController
   # GET /lists/1
   def show
     @bookmarks = @list.bookmarks
+    @review = Review.new
+    @reviews = @list.reviews
   end
 
   # GET /lists/new
@@ -36,6 +38,6 @@ class ListsController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def list_params
-    params.require(:list).permit(:name)
+    params.require(:list).permit(:name, :photo)
   end
 end

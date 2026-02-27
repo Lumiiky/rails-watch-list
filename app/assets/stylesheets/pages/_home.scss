@@ -11,6 +11,19 @@
   position: relative;
 }
 
+.hero-without-background {
+  height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  position: relative;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
 .hero::after {
   content: "";
   position: absolute;
@@ -160,4 +173,50 @@
   color: red;
   font-size: 1.2rem;
   cursor: pointer;
+}
+
+.reviews-container {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  background: rgb(36, 50, 44);
+  padding: 20px;
+  border-radius: 8px;
+}
+
+#review-form {
+  width: 30%;
+  color: aliceblue;
+}
+
+// .reviews-show {
+//   background: rgb(255, 255, 255);
+//   border-radius: 8px;
+//   overflow: hidden;
+//   width: 60%;
+//   box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+// }
+
+.review-comment {
+  text-align: center;
+  font-size: xx-large;
+  margin-top: 30px;
+}
+
+.review-container {
+  margin: 20px;
+  background: rgb(255, 255, 255);
+  border-radius: 8px;
+  overflow: hidden;
+  width: 100%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  flex-wrap: wrap;
+}
+
+.review-rating {
+  text-align: center;
+  font-size: xx-large;
+  color: rgb(0, 0, 0);
+  margin: 30px;
 }

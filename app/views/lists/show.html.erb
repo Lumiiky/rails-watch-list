@@ -1,9 +1,17 @@
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-content">
-    <h1><%= @list.name %></h1>
-  </div>
-</section>
+<% if @list.photo.attached? %>
+    <section class="hero-without-background" style="background-image: url(<%= cl_image_path(@list.photo.key) %>)">
+    <div class="hero-content">
+      <h1><%= @list.name %></h1>
+    </div>
+  </section>
+<% else %>
+  <section class="hero">
+    <div class="hero-content">
+      <h1><%= @list.name %></h1>
+    </div>
+  </section>
+<% end %>
 
 <div class="container">
 
@@ -12,10 +20,10 @@
   </div>
 
   <div class="movies">
-    <!-- Movie 1 -->
-  <% @bookmarks.each do |bookmark| %>
+    <!-- Movies -->
+  <% @list.bookmarks.each do |bookmark| %>
     <div class="movie-card">
-      <img src="<%= bookmark.movie.poster_url %>" alt="image du poster">
+      <%= image_tag "#{bookmark.movie.poster_url}", alt: "image du poster" %>
       <div class="movie-content">
         <p class="movie-title"><%= bookmark.movie.title %></p>
          <%= bookmark.movie.rating %><span class="rating">★</span>
@@ -26,5 +34,21 @@
     } %>
         </div>
     <% end %>
+      </div>
+      <div class="reviews-container">
+        <div id="review-form"><%= simple_form_for [@list, @review] do |f| %>
+          <%= f.input :comment %>
+          <%= f.input :rating %>
+          <%= f.submit "Submit review", class: "btn btn-primary" %>
+        <% end %>
+        </div>
+        <div class="reviews-show">
+          <% @list.reviews.each do |review| %>
+          <div class="review-container">
+            <p class="review-comment">"<%= review.comment %>"</p>
+            <p class="review-rating"><%= review.rating %>⭐</p>
+          </div>
+          <% end %>
+        </div>
       </div>
     </div>
